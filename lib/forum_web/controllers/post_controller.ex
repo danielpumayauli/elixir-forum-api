@@ -34,7 +34,7 @@ defmodule ForumWeb.PostController do
   end
 
   def update(conn, %{"id" => id, "post" => post_params}) do
-    post = Posts.get_post!(id)
+    post = Posts.get_post(id)
 
     with {:ok, %Post{} = post} <- Posts.update_post(post, post_params) do
       render(conn, :show, post: post)
@@ -42,7 +42,7 @@ defmodule ForumWeb.PostController do
   end
 
   def delete(conn, %{"id" => id}) do
-    post = Posts.get_post!(id)
+    post = Posts.get_post(id)
 
     with {:ok, %Post{}} <- Posts.delete_post(post) do
       send_resp(conn, :no_content, "")
