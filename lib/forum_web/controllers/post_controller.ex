@@ -15,6 +15,7 @@ defmodule ForumWeb.PostController do
     result = Posts.create_post(post_params)
     IO.inspect(result, label: "DB post created")
     with {:ok, %Post{} = post} <- result do
+      post = Forum.Repo.preload(post, [:user, :comments])
       conn
       |> put_status(:created)
       |> put_resp_header("location", ~p"/api/posts/#{post}")
@@ -23,8 +24,13 @@ defmodule ForumWeb.PostController do
   end
 
   def show(conn, %{"id" => id}) do
-    post = Posts.get_post!(id)
-    render(conn, :show, post: post)
+    case Posts.get_post(id) do
+      nil ->
+        send_resp(conn, :not_found, "Post not found")
+
+      post ->
+        render(conn, :show, post: post)
+    end
   end
 
   def update(conn, %{"id" => id, "post" => post_params}) do

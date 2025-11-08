@@ -18,7 +18,7 @@ defmodule Forum.Posts do
 
   """
   def list_posts do
-    Repo.all(Post)
+    Repo.all(Post) |> Repo.preload(:comments)
   end
 
   @doc """
@@ -35,7 +35,12 @@ defmodule Forum.Posts do
       ** (Ecto.NoResultsError)
 
   """
-  def get_post!(id), do: Repo.get!(Post, id)
+  def get_post(id) do
+    case Repo.get(Post, id) do
+      nil -> nil
+      post -> Repo.preload(post, :comments)
+    end
+  end
 
   @doc """
   Creates a post.

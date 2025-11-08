@@ -1,5 +1,6 @@
 defmodule ForumWeb.PostJSON do
   alias Forum.Posts.Post
+  alias ForumWeb.CommentJSON
 
   @doc """
   Renders a list of posts.
@@ -20,7 +21,8 @@ defmodule ForumWeb.PostJSON do
       id: post.id,
       body: post.body,
       title: post.title,
-      user_id: post.user_id
+      user_id: post.user_id,
+      comments: for(comment <- post.comments, do: CommentJSON.data(comment))
     }
   end
 end

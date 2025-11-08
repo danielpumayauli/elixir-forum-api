@@ -6,6 +6,7 @@ defmodule Forum.Posts.Post do
     field :body, :string
     field :title, :string
     belongs_to :user, Forum.Accounts.User
+    has_many :comments, Forum.Comments.Comment
     timestamps(type: :utc_datetime)
   end
 

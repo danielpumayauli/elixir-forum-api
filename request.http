@@ -22,7 +22,7 @@ Content-Type: application/json
 GET {{endpoint}}/users/
 ###
 
-GET {{endpoint}}/users/1
+GET {{endpoint}}/users/2
 ###
 
 POST {{endpoint}}/users/
@@ -30,11 +30,24 @@ Content-Type: application/json
 
 {
   "user": {
-    "name": "John Doe",
-    "email": "user@email.com"
+    "name": "Patrick Connor",
+    "email": "patrick2@email.com"
   }
 
 }
 ###
 
+GET {{endpoint}}/comments/
+###
 
+POST {{endpoint}}/comments/
+Content-Type: application/json
+
+{
+  "comment": {
+    "body": "Excelente publicación!",
+    "post_id": 6,
+    "user_id": 1
+  }
+}
+###

@@ -7,12 +7,13 @@ defmodule ForumWeb.UserController do
   action_fallback ForumWeb.FallbackController
 
   def index(conn, _params) do
-    users = Accounts.list_users()
+    users = Accounts.list_users() |> Forum.Repo.preload(posts: [:comments])
     render(conn, :index, users: users)
   end
 
   def create(conn, %{"user" => user_params}) do
     with {:ok, %User{} = user} <- Accounts.create_user(user_params) do
+      user = Forum.Repo.preload(user, posts: [:comments])
       conn
       |> put_status(:created)
       |> put_resp_header("location", ~p"/api/users/#{user}")
@@ -21,8 +22,14 @@ defmodule ForumWeb.UserController do
   end
 
   def show(conn, %{"id" => id}) do
-    user = Accounts.get_user!(id)
-    render(conn, :show, user: user)
+    case Accounts.get_user(id) do
+      nil ->
+        send_resp(conn, :not_found, "User not found")
+
+      user ->
+        user = Forum.Repo.preload(user, posts: [:comments])
+        render(conn, :show, user: user)
+    end
   end
 
   def update(conn, %{"id" => id, "user" => user_params}) do

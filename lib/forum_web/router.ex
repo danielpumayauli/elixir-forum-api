@@ -25,6 +25,7 @@ defmodule ForumWeb.Router do
 
     resources "/posts", PostController, except: [:new, :edit]
     resources "/users", UserController, except: [:new, :edit]
+    resources "/comments", CommentController, except: [:new, :edit]
   end
 
   # Other scopes may use custom stacks.
